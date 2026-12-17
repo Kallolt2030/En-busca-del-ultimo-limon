@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ywm1hkykg37r"]
+
+[ext_resource type="Script" uid="uid://dagocagnsx0dw" path="res://rayo_jefe.gd" id="1_yiqf7"]
+
+[node name="RayoJefe" type="Node2D" unique_id=447242093]
+script = ExtResource("1_yiqf7")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=455849946]
+default_color = Color(0.7127937, 0, 0.0034424076, 1)
+antialiased = true

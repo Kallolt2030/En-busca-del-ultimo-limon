@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dns5tb7t1wwgp"]
+
+[ext_resource type="Script" uid="uid://nvcrh0w5xtuq" path="res://enemigo_bolador.gd" id="1_5c8v3"]
+[ext_resource type="Texture2D" uid="uid://7vihir4c3o7o" path="res://kenney_pixel-platformer/Tilemap/tilemap-characters.png" id="2_wcgqd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2kwk"]
+atlas = ExtResource("2_wcgqd")
+region = Rect2(151, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1v31"]
+atlas = ExtResource("2_wcgqd")
+region = Rect2(175, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4qjq"]
+atlas = ExtResource("2_wcgqd")
+region = Rect2(199, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omuqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2kwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1v31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4qjq")
+}],
+"loop": 1,
+"name": &"volando",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omuqt"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1qgqh"]
+radius = 8.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=256336361]
+script = ExtResource("1_5c8v3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1842251994]
+sprite_frames = SubResource("SpriteFrames_omuqt")
+animation = &"volando"
+frame_progress = 0.6642344
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=116881682]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_omuqt")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=177699114]
+position = Vector2(-28, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1821479741]
+position = Vector2(28, -1)
+shape = SubResource("CircleShape2D_1qgqh")
+
+[node name="PuntoDisparo" type="Marker2D" parent="." unique_id=55023231]
+position = Vector2(0, 2)

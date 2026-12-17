@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://chmg8agvjjvjp"]
+
+[ext_resource type="Script" uid="uid://o1qxbdrwr60n" path="res://scenes/control.gd" id="1_p1rah"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=444042129]
+
+[node name="Control" type="Control" parent="." unique_id=644672094]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_p1rah")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1662833028]
+layout_mode = 0
+offset_right = 482.0
+offset_bottom = 268.0
+color = Color(0.10822462, 0.10822461, 0.10822462, 1)
+
+[node name="Level1" type="Label" parent="Control" unique_id=1850907069]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 102.0
+offset_right = 264.0
+offset_bottom = 125.0
+text = "Nivel 1"
+
+[node name="Level2" type="Label" parent="Control" unique_id=188478222]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 103.0
+offset_right = 264.0
+offset_bottom = 126.0
+text = "Nivel 2"
+
+[node name="Level3" type="Label" parent="Control" unique_id=1564094968]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 103.0
+offset_right = 264.0
+offset_bottom = 126.0
+text = "Nivel 3"
+
+[node name="Level4" type="Label" parent="Control" unique_id=64882660]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 103.0
+offset_right = 283.0
+offset_bottom = 126.0
+text = "Doña Maria"

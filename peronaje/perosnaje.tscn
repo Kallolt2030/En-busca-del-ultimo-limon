@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://6av4ulqihcxc"]
+
+[ext_resource type="Texture2D" uid="uid://b3bji6rpf8h33" path="res://assets/pan-chooo.png" id="1_6wwhr"]
+[ext_resource type="Script" uid="uid://ckhpxv5xwk3yw" path="res://peronaje/perosnaje.gd" id="1_bynmu"]
+[ext_resource type="Texture2D" uid="uid://2s1ox03arvfq" path="res://assets/pan-chooo_caminado_derecha.png" id="2_sh0aa"]
+[ext_resource type="Texture2D" uid="uid://bshgd1q4bi28o" path="res://assets/pancho disparando.png" id="3_l0yy8"]
+[ext_resource type="Texture2D" uid="uid://cx26woi22hdys" path="res://assets/abajo.png" id="4_1hy33"]
+[ext_resource type="Texture2D" uid="uid://bad2mf1ua2k6" path="res://assets/pancho muerto.png" id="4_m4qp0"]
+[ext_resource type="Texture2D" uid="uid://ceo2x7mguyohy" path="res://assets/arriba .png" id="5_1hy33"]
+[ext_resource type="AudioStream" uid="uid://bks0shcjbnj28" path="res://sonidos/caminar-paso.mp3" id="8_bq54w"]
+[ext_resource type="AudioStream" uid="uid://dxsaimeueg321" path="res://sonidos/salto.mp3" id="9_bjqv4"]
+[ext_resource type="AudioStream" uid="uid://bv81guqbwpg87" path="res://sonidos/disparo.mp3" id="10_bjqv4"]
+[ext_resource type="AudioStream" uid="uid://han2lcvp5vm" path="res://sonidos/moneda.mp3" id="10_bk6we"]
+[ext_resource type="AudioStream" uid="uid://dox42xjtv5erk" path="res://sonidos/muerteenemigo.mp3" id="11_bx4of"]
+[ext_resource type="AudioStream" uid="uid://thvrhojj0bsg" path="res://sonidos/daño.mp3" id="12_h22gx"]
+[ext_resource type="AudioStream" uid="uid://dpukwittyxcrw" path="res://sonidos/victoria.mp3" id="13_3t3ey"]
+[ext_resource type="AudioStream" uid="uid://sftmqy2k62aw" path="res://sonidos/vida.mp3" id="14_kesmf"]
+[ext_resource type="AudioStream" uid="uid://jqyxhp6indqv" path="res://sonidos/muerte.mp3" id="15_uhj0u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hy33"]
+atlas = ExtResource("2_sh0aa")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_np7jn"]
+atlas = ExtResource("2_sh0aa")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcopn"]
+atlas = ExtResource("2_sh0aa")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtj2t"]
+atlas = ExtResource("3_l0yy8")
+region = Rect2(0, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbycb"]
+atlas = ExtResource("3_l0yy8")
+region = Rect2(48, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n2v5"]
+atlas = ExtResource("3_l0yy8")
+region = Rect2(96, 0, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaosw"]
+atlas = ExtResource("4_1hy33")
+region = Rect2(0, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56ljl"]
+atlas = ExtResource("4_1hy33")
+region = Rect2(16, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xktj7"]
+atlas = ExtResource("4_1hy33")
+region = Rect2(32, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b24w"]
+atlas = ExtResource("5_1hy33")
+region = Rect2(0, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ee3o"]
+atlas = ExtResource("5_1hy33")
+region = Rect2(16, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwdiu"]
+atlas = ExtResource("5_1hy33")
+region = Rect2(32, 0, 16, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2acxx"]
+atlas = ExtResource("4_m4qp0")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dtxp"]
+atlas = ExtResource("4_m4qp0")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvv3g"]
+atlas = ExtResource("4_m4qp0")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0yy8"]
+atlas = ExtResource("1_6wwhr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omuqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hy33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_np7jn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcopn")
+}],
+"loop": 1,
+"name": &"caminar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtj2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbycb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n2v5")
+}],
+"loop": 1,
+"name": &"disparar",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gaosw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56ljl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xktj7")
+}],
+"loop": 1,
+"name": &"disparar abajo",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b24w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ee3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwdiu")
+}],
+"loop": 1,
+"name": &"disparar arriba",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2acxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dtxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvv3g")
+}],
+"loop": 0,
+"name": &"muerte",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0yy8")
+}],
+"loop": 1,
+"name": &"quieto",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omuqt"]
+size = Vector2(6, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqn21"]
+bg_color = Color(0, 0.4693333, 0.88, 0.8862745)
+
+[node name="panchito" type="CharacterBody2D" unique_id=1274155601]
+position = Vector2(16, 11)
+script = ExtResource("1_bynmu")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=946997436]
+sprite_frames = SubResource("SpriteFrames_omuqt")
+animation = &"disparar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=236168243]
+shape = SubResource("RectangleShape2D_omuqt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=341902794]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=971236248]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=32837607]
+offset_left = 358.0
+offset_top = 12.0
+offset_right = 458.0
+offset_bottom = 39.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_vqn21")
+value = 100.0
+
+[node name="LabelVidas" type="Label" parent="CanvasLayer" unique_id=868867729]
+offset_left = 391.0
+offset_top = 43.0
+offset_right = 451.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 10
+text = "Vidas: 3"
+
+[node name="LabelMonedas" type="Label" parent="CanvasLayer" unique_id=1560548170]
+offset_left = 265.0
+offset_top = 15.0
+offset_right = 388.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 10
+text = "Monedas: 0/100"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=177230659]
+offset_left = 128.0
+offset_top = 125.0
+offset_right = 345.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 40
+text = "Game Over"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1991872601]
+offset_left = 193.0
+offset_top = 68.0
+offset_right = 284.0
+offset_bottom = 134.0
+
+[node name="ReintentarButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=567917045]
+layout_mode = 2
+text = "Reintentar"
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=350600925]
+layout_mode = 2
+text = "Menu"
+
+[node name="PuntoDisparo" type="Marker2D" parent="." unique_id=2145075784]
+position = Vector2(3, 3)
+
+[node name="SonidoCaminar" type="AudioStreamPlayer2D" parent="." unique_id=54929558]
+stream = ExtResource("8_bq54w")
+
+[node name="SonidoSalto" type="AudioStreamPlayer2D" parent="." unique_id=2098413838]
+stream = ExtResource("9_bjqv4")
+
+[node name="SonidoDisparo" type="AudioStreamPlayer2D" parent="." unique_id=1180790127]
+stream = ExtResource("10_bjqv4")
+volume_db = -20.567
+
+[node name="SonidoMoneda" type="AudioStreamPlayer2D" parent="." unique_id=1743587512]
+stream = ExtResource("10_bk6we")
+volume_db = -22.896
+
+[node name="SonidoMuerteEnemigo" type="AudioStreamPlayer2D" parent="." unique_id=817109783]
+stream = ExtResource("11_bx4of")
+
+[node name="SonidoDano" type="AudioStreamPlayer2D" parent="." unique_id=1937121728]
+stream = ExtResource("12_h22gx")
+
+[node name="SonidoVida" type="AudioStreamPlayer2D" parent="." unique_id=437401127]
+stream = ExtResource("14_kesmf")
+
+[node name="SonidoMuerte" type="AudioStreamPlayer2D" parent="." unique_id=354496469]
+stream = ExtResource("15_uhj0u")
+
+[node name="SonidoVictoria" type="AudioStreamPlayer2D" parent="." unique_id=199551243]
+stream = ExtResource("13_3t3ey")
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/ReintentarButton" to="." method="_on_reintentar_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

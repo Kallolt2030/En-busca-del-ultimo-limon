@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2jxy2skcsbwq"]
+
+[ext_resource type="Script" uid="uid://ju0v20cl8t2h" path="res://meta.gd" id="1_o3mby"]
+[ext_resource type="Texture2D" uid="uid://baspx76g1sfg8" path="res://kenney_pixel-platformer-farm-expansion/Tiles/tile_0097.png" id="2_twbg3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omuqt"]
+size = Vector2(18, 18)
+
+[node name="meta" type="Area2D" unique_id=766328171]
+script = ExtResource("1_o3mby")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=746232893]
+shape = SubResource("RectangleShape2D_omuqt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1624092796]
+texture = ExtResource("2_twbg3")

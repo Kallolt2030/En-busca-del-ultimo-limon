@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bpy6tt2gpsynt"]
+
+[ext_resource type="Script" uid="uid://d0eda073mmrf4" path="res://pinchos.gd" id="1_vp4t3"]
+[ext_resource type="Texture2D" uid="uid://wn7b3pgamvs2" path="res://kenney_pixel-platformer/Tiles/tile_0068.png" id="2_iu6kn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86aub"]
+size = Vector2(14, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ad7iu"]
+size = Vector2(16, 8)
+
+[node name="ostaculo" type="StaticBody2D" unique_id=1847092467]
+script = ExtResource("1_vp4t3")
+
+[node name="Tile0068" type="Sprite2D" parent="." unique_id=1463451036]
+position = Vector2(0, -9)
+texture = ExtResource("2_iu6kn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1048459359]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_86aub")
+
+[node name="Daño" type="Area2D" parent="." unique_id=1941823383]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Daño" unique_id=155242621]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ad7iu")

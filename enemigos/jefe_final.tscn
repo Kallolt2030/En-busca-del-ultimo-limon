@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bm6xcak0ycerf"]
+
+[ext_resource type="Texture2D" uid="uid://celkdlcqmocee" path="res://assets/muerte del jefe.png" id="1_kyjsv"]
+[ext_resource type="Texture2D" uid="uid://dj02ew3bd5ldw" path="res://assets/gefe final.png" id="1_obcdl"]
+[ext_resource type="Script" uid="uid://dyrp70u5qasls" path="res://enemigos/jefe_final.gd" id="1_yl7sa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2an8p"]
+atlas = ExtResource("1_kyjsv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyura"]
+atlas = ExtResource("1_kyjsv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyc3e"]
+atlas = ExtResource("1_kyjsv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyjsv"]
+atlas = ExtResource("1_obcdl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl7sa"]
+atlas = ExtResource("1_obcdl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqn21"]
+atlas = ExtResource("1_obcdl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rb7yn"]
+atlas = ExtResource("1_obcdl")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qitcb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2an8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyura")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyc3e")
+}],
+"loop": 0,
+"name": &"muerte",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyjsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl7sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqn21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rb7yn")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obcdl"]
+size = Vector2(27, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5vwc"]
+size = Vector2(30, 74)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yl7sa"]
+bg_color = Color(0.67160594, 0.120476134, 0.11999727, 1)
+
+[node name="JefeFinal" type="CharacterBody2D" unique_id=359599765]
+script = ExtResource("1_yl7sa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1200690012]
+position = Vector2(1, 1)
+scale = Vector2(1.984375, 1.8437499)
+sprite_frames = SubResource("SpriteFrames_qitcb")
+animation = &"muerte"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627042100]
+position = Vector2(-1.5, 8)
+shape = SubResource("RectangleShape2D_obcdl")
+
+[node name="OjoIzquierdo" type="Marker2D" parent="." unique_id=1361346913]
+position = Vector2(-7, -16)
+
+[node name="OjoDerecho" type="Marker2D" parent="." unique_id=1825676792]
+position = Vector2(5, -17)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1026118840]
+
+[node name="TimerAtaque" type="Timer" parent="." unique_id=1799710005]
+
+[node name="TimerDanio" type="Timer" parent="." unique_id=947890546]
+
+[node name="AreaGolpe" type="Area2D" parent="." unique_id=370660987]
+position = Vector2(227, 47)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaGolpe" unique_id=2011542661]
+position = Vector2(-228, -39)
+shape = SubResource("RectangleShape2D_y5vwc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=199429027]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=406102106]
+offset_left = 23.0
+offset_top = 7.0
+offset_right = 105.0
+offset_bottom = 34.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_yl7sa")
+value = 100.0
+
+[node name="doña" type="Label" parent="CanvasLayer" unique_id=858735700]
+offset_left = 9.0
+offset_top = 37.0
+offset_right = 137.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 13
+text = "Vida Doña Maria"

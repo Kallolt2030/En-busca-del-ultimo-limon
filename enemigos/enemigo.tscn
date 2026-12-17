@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://17rkn6i8vbhr"]
+
+[ext_resource type="Script" uid="uid://cyypjissiffna" path="res://enemigo.gd" id="1_dnjyr"]
+[ext_resource type="Texture2D" uid="uid://7vihir4c3o7o" path="res://kenney_pixel-platformer/Tilemap/tilemap-characters.png" id="2_s4uwk"]
+[ext_resource type="Script" uid="uid://hfhds8nye548" path="res://collision_shape_2d.gd" id="3_c0wer"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqge1"]
+atlas = ExtResource("2_s4uwk")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itdr7"]
+atlas = ExtResource("2_s4uwk")
+region = Rect2(25, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m671o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqge1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itdr7")
+}],
+"loop": 1,
+"name": &"caminando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqge1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbcm3"]
+size = Vector2(18, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omuqt"]
+size = Vector2(20, 23)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=157826158]
+script = ExtResource("1_dnjyr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1040602087]
+sprite_frames = SubResource("SpriteFrames_m671o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131829733]
+shape = SubResource("RectangleShape2D_sbcm3")
+script = ExtResource("3_c0wer")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=505294959]
+position = Vector2(-28, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1451567580]
+position = Vector2(28, -3)
+shape = SubResource("RectangleShape2D_omuqt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

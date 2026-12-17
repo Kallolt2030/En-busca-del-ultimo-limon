@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://rmih7hssb6yi"]
+
+[ext_resource type="Script" uid="uid://dfdls27xl6kol" path="res://bala.gd" id="1_ag3k0"]
+[ext_resource type="Texture2D" uid="uid://bgp8y61vronho" path="res://assets/bala.png" id="2_tqo1u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omuqt"]
+radius = 2.0
+
+[node name="Area2D" type="Area2D" unique_id=681074057]
+script = ExtResource("1_ag3k0")
+
+[node name="Bala" type="Sprite2D" parent="." unique_id=1839820729]
+position = Vector2(0.5, -0.5)
+scale = Vector2(1.0625, 1.0625)
+texture = ExtResource("2_tqo1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1650302980]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_omuqt")

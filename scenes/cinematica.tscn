@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://p7tumbbpja3i"]
+
+[ext_resource type="Script" uid="uid://vpy14gcrsrf8" path="res://control.gd" id="1_3wgwk"]
+
+[node name="cinematica" type="Control" unique_id=669452213]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3wgwk")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1303401341]
+layout_mode = 0
+offset_right = 486.0
+offset_bottom = 277.0
+
+[node name="PanelTexto" type="ColorRect" parent="." unique_id=466234670]
+layout_mode = 0
+offset_top = 215.0
+offset_right = 481.0
+offset_bottom = 271.0
+
+[node name="TextoHistoria" type="Label" parent="PanelTexto" unique_id=274150616]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 468.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.20080861, 0.20080861, 0.20080861, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
+[node name="BotonContinuar" type="Button" parent="." unique_id=1795240733]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 7.0
+offset_right = 411.0
+offset_bottom = 38.0
+text = "Contunuar"
+
+[node name="BotonSaltar" type="Button" parent="." unique_id=926825588]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 6.0
+offset_right = 300.0
+offset_bottom = 37.0
+text = "Saltar"

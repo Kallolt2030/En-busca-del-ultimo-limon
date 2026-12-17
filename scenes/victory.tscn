@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://d0oijmxk0rlkv"]
+
+[ext_resource type="Script" uid="uid://bv2mxc3ek5ve1" path="res://victory.gd" id="1_faxov"]
+[ext_resource type="Texture2D" uid="uid://d2c6f4ymvbovo" path="res://assets/limon.png" id="2_hl81x"]
+[ext_resource type="AudioStream" uid="uid://dpukwittyxcrw" path="res://sonidos/victoria.mp3" id="3_hl81x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73dpb"]
+atlas = ExtResource("2_hl81x")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6lwx"]
+atlas = ExtResource("2_hl81x")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hn41"]
+atlas = ExtResource("2_hl81x")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omuqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73dpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6lwx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hn41")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Victory" type="Control" unique_id=1190131236]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_faxov")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1499204529]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 486.0
+offset_bottom = 276.0
+color = Color(0.057996348, 0.057996348, 0.05799634, 1)
+
+[node name="Limon" type="AnimatedSprite2D" parent="." unique_id=1232531442]
+position = Vector2(234, 116)
+sprite_frames = SubResource("SpriteFrames_omuqt")
+frame_progress = 0.0102470005
+
+[node name="Titulo" type="Label" parent="." unique_id=782982292]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 11.0
+offset_right = 308.0
+offset_bottom = 34.0
+text = "¡LO CONSEGUISTE!"
+
+[node name="Mensaje" type="Label" parent="." unique_id=1807052421]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 150.0
+offset_right = 338.0
+offset_bottom = 173.0
+text = "¡Panchito obtuvo su limón!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=255337272]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 186.0
+offset_right = 306.0
+offset_bottom = 252.0
+
+[node name="VolverJugar" type="Button" parent="VBoxContainer" unique_id=902587687]
+layout_mode = 2
+text = "VOLVER A JUGAR"
+
+[node name="Menu" type="Button" parent="VBoxContainer" unique_id=1528180736]
+layout_mode = 2
+text = "MENÚ PRINCIPAL"
+
+[node name="SonidoVictoria" type="AudioStreamPlayer2D" parent="." unique_id=1226600161]
+stream = ExtResource("3_hl81x")

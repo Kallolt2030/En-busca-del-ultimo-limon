@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cnoy2gcoyfvtf"]
+
+[ext_resource type="Texture2D" uid="uid://71nqxhparcwm" path="res://kenney_pixel-platformer/Tilemap/tilemap-characters_packed.png" id="1_m4gxn"]
+[ext_resource type="Script" uid="uid://cwr15ly2g53vk" path="res://enemigos/enemigo_dispara.gd" id="1_ys6us"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys6us"]
+atlas = ExtResource("1_m4gxn")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h85y"]
+atlas = ExtResource("1_m4gxn")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omuqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys6us")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h85y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbcm3"]
+size = Vector2(20, 23)
+
+[node name="enemigoDispara" type="CharacterBody2D" unique_id=603311746]
+script = ExtResource("1_ys6us")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=920743846]
+sprite_frames = SubResource("SpriteFrames_omuqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=641390749]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_sbcm3")
+
+[node name="PuntoDisparo" type="Marker2D" parent="." unique_id=378537620]
+position = Vector2(0, 1)

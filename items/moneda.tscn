@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://es7p1vn27qk7"]
+
+[ext_resource type="Texture2D" uid="uid://c4pcmlepxijto" path="res://kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="1_1rvfl"]
+[ext_resource type="Script" uid="uid://buinx2e1kwod7" path="res://items/moneda.gd" id="1_o5bmp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5bmp"]
+atlas = ExtResource("1_1rvfl")
+region = Rect2(198, 128, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fosdp"]
+atlas = ExtResource("1_1rvfl")
+region = Rect2(216, 128, 18, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omuqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5bmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fosdp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sbcm3"]
+radius = 5.0
+
+[node name="moneda" type="Area2D" unique_id=1424917631]
+script = ExtResource("1_o5bmp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1199961393]
+sprite_frames = SubResource("SpriteFrames_omuqt")
+frame_progress = 0.34061712
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575503005]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_sbcm3")
